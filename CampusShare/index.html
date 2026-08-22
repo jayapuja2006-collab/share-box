@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>CampusShare - Local Campus File Sharing</title>
+  <meta name="description" content="Internet-independent local file-sharing for college campuses. Connect via local Wi-Fi or hotspot and share instantly.">
+  
+  <!-- Core Design System & Responsive Stylesheets (Zero CDN) -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- ==========================================================================
+         Desktop Sidebar Navigation
+         ========================================================================== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path>
+            <path d="M12 12v9"></path>
+            <path d="m8 16 4-4 4 4"></path>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <div class="brand-name">
+            CampusShare
+            <span class="brand-badge">Local</span>
+          </div>
+          <div class="brand-tagline">Share files. No Internet required.</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Overview</div>
+        <a href="#dashboard" class="nav-item active" data-view="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          Dashboard
+        </a>
+        <a href="#all-files" class="nav-item" data-view="all-files" data-category="all">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+          All Files
+          <span class="nav-count" id="badge-count-all">0</span>
+        </a>
+        <a href="#my-uploads" class="nav-item" data-view="all-files" data-category="my-uploads">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          My Uploads
+          <span class="nav-count" id="badge-count-my">0</span>
+        </a>
+
+        <div class="nav-section-title">Categories</div>
+        <a href="#images" class="nav-item" data-view="all-files" data-category="images">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Images
+          <span class="nav-count" id="badge-count-images">0</span>
+        </a>
+        <a href="#videos" class="nav-item" data-view="all-files" data-category="videos">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          Videos
+          <span class="nav-count" id="badge-count-videos">0</span>
+        </a>
+        <a href="#documents" class="nav-item" data-view="all-files" data-category="documents">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          Documents
+          <span class="nav-count" id="badge-count-documents">0</span>
+        </a>
+        <a href="#audio" class="nav-item" data-view="all-files" data-category="audio">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          Audio
+          <span class="nav-count" id="badge-count-audio">0</span>
+        </a>
+        <a href="#archives" class="nav-item" data-view="all-files" data-category="archives">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+          Archives
+          <span class="nav-count" id="badge-count-archives">0</span>
+        </a>
+
+        <div class="nav-section-title">System</div>
+        <a href="#network" class="nav-item" data-view="network">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+          Network Status
+        </a>
+        <a href="#settings" class="nav-item" data-view="settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="network-pill-card" id="sidebar-network-card" title="Click to view full network details">
+          <div class="network-status-indicator">
+            <span class="pulse-dot online"></span>
+            <span>Campus Wi-Fi Active</span>
+          </div>
+          <div class="network-pill-ip">
+            <span id="sidebar-network-ip">192.168.1.10:8000</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==========================================================================
+         Main Wrapper
+         ========================================================================== -->
+    <div class="main-wrapper">
+      
+      <!-- Top Sticky Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Navigation">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          
+          <div class="search-box">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" class="search-input" id="global-search-input" placeholder="Search campus files by name, uploader, or type...">
+            <button type="button" class="search-clear-btn" id="search-clear-btn" aria-label="Clear Search">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button type="button" class="network-badge-btn" id="header-network-badge" title="Local Network Status">
+            <span class="pulse-dot online"></span>
+            <span>Local Hotspot</span>
+          </button>
+
+          <button type="button" class="icon-btn" id="theme-toggle-btn" title="Toggle Light/Dark Theme">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </button>
+
+          <button type="button" class="icon-btn" id="app-refresh-btn" title="Refresh files & network">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+          </button>
+
+          <button type="button" class="primary-btn" id="quick-upload-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Upload Files
+          </button>
+        </div>
+      </header>
+
+      <!-- Main SPA Views Container -->
+      <main class="content-area">
+
+        <!-- ==========================================================================
+             VIEW 1: DASHBOARD
+             ========================================================================== -->
+        <section class="page-view active" id="view-dashboard">
+          
+          <!-- Hero Banner -->
+          <div class="network-hero-banner">
+            <div class="hero-content">
+              <span class="hero-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                Local Offline Network
+              </span>
+              <h2 class="hero-title">Share files. No Internet required.</h2>
+              <p class="hero-desc">
+                Connect your phone, laptop, or tablet to the same Wi-Fi or mobile hotspot. Open the server link in any browser to share documents, photos, and videos.
+              </p>
+              <div class="hero-ip-box">
+                <span class="hero-ip-label">Server IP</span>
+                <span class="hero-ip-address" id="hero-ip-address">192.168.1.10:8000</span>
+                <button type="button" class="hero-copy-btn" id="hero-copy-ip-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <button type="button" class="hero-qr-btn" id="hero-qr-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                Show Wi-Fi QR Code
+              </button>
+            </div>
+          </div>
+
+          <!-- Stats Overview Cards -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper indigo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-value" id="stat-total-files">0</span>
+                <span class="stat-label">Total Shared Files</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon-wrapper cyan">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-value" id="stat-storage-used">0 MB</span>
+                <span class="stat-label">Storage Transferred</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon-wrapper emerald">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-value" id="stat-devices-count">5</span>
+                <span class="stat-label">Connected Devices</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon-wrapper purple">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-value">120 Mbps</span>
+                <span class="stat-label">Local Transfer Speed</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Drag and Drop Upload Area -->
+          <div class="upload-dropzone" id="upload-dropzone">
+            <div class="dropzone-icon-circle">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <h3 class="dropzone-title">Drag & drop campus files here</h3>
+            <p class="dropzone-desc">Or click anywhere in this box to select multiple photos, videos, assignments, notes, or zip archives from your device.</p>
+            <div class="dropzone-badge-group">
+              <span class="format-pill">PDF Notes</span>
+              <span class="format-pill">MP4 Videos</span>
+              <span class="format-pill">PNG / JPG Photos</span>
+              <span class="format-pill">ZIP Archives</span>
+              <span class="format-pill">DOCX / PPT</span>
+              <span class="format-pill">Audio / MP3</span>
+            </div>
+            <input type="file" id="file-picker-input" class="hidden-file-input" multiple>
+          </div>
+
+          <!-- Quick Categories -->
+          <div class="section-title-bar">
+            <div class="section-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+              File Categories
+            </div>
+            <a href="#all-files" class="view-all-link" id="view-all-files-link">
+              View All Files
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+          </div>
+
+          <div class="category-grid">
+            <div class="category-card" data-cat="images">
+              <div class="category-icon images">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </div>
+              <div class="category-name">Images</div>
+              <div class="category-count">0 files</div>
+            </div>
+
+            <div class="category-card" data-cat="videos">
+              <div class="category-icon videos">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+              </div>
+              <div class="category-name">Videos</div>
+              <div class="category-count">0 files</div>
+            </div>
+
+            <div class="category-card" data-cat="documents">
+              <div class="category-icon documents">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+              <div class="category-name">Documents</div>
+              <div class="category-count">0 files</div>
+            </div>
+
+            <div class="category-card" data-cat="audio">
+              <div class="category-icon audio">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              </div>
+              <div class="category-name">Audio</div>
+              <div class="category-count">0 files</div>
+            </div>
+
+            <div class="category-card" data-cat="archives">
+              <div class="category-icon archives">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+              </div>
+              <div class="category-name">Archives</div>
+              <div class="category-count">0 files</div>
+            </div>
+
+            <div class="category-card" data-cat="other">
+              <div class="category-icon other">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+              </div>
+              <div class="category-name">Other</div>
+              <div class="category-count">0 files</div>
+            </div>
+          </div>
+
+          <!-- Recent Shared Files Section -->
+          <div class="section-title-bar">
+            <div class="section-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Recent Campus Files
+            </div>
+          </div>
+
+          <div class="files-grid-container" id="dashboard-recent-grid">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+
+        <!-- ==========================================================================
+             VIEW 2: ALL FILES & CATEGORIES (FILE MANAGER)
+             ========================================================================== -->
+        <section class="page-view" id="view-all-files">
+          <div class="page-header">
+            <div class="page-title-group">
+              <h1>Campus File Manager</h1>
+              <div class="page-subtitle">Browse, preview, download, and share files across the local Wi-Fi hotspot.</div>
+            </div>
+          </div>
+
+          <!-- Filter & View Controls -->
+          <div class="files-control-bar">
+            <div class="category-filter-tabs">
+              <button type="button" class="tab-btn active" data-category="all">All Files</button>
+              <button type="button" class="tab-btn" data-category="my-uploads">My Uploads</button>
+              <button type="button" class="tab-btn" data-category="images">Images</button>
+              <button type="button" class="tab-btn" data-category="videos">Videos</button>
+              <button type="button" class="tab-btn" data-category="documents">Documents</button>
+              <button type="button" class="tab-btn" data-category="audio">Audio</button>
+              <button type="button" class="tab-btn" data-category="archives">Archives</button>
+              <button type="button" class="tab-btn" data-category="other">Other</button>
+            </div>
+
+            <div class="files-view-actions">
+              <select class="select-control" id="files-sort-select" aria-label="Sort Files">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="name-asc">Name (A - Z)</option>
+                <option value="name-desc">Name (Z - A)</option>
+                <option value="size-desc">Size (Largest First)</option>
+                <option value="size-asc">Size (Smallest First)</option>
+              </select>
+
+              <div class="view-mode-toggle">
+                <button type="button" class="view-mode-btn active" id="view-mode-grid-btn" title="Grid View">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                </button>
+                <button type="button" class="view-mode-btn" id="view-mode-list-btn" title="List/Table View">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Files Display Area -->
+          <div id="files-manager-container">
+            <!-- Grid or Table injected dynamically -->
+          </div>
+        </section>
+
+        <!-- ==========================================================================
+             VIEW 3: NETWORK STATUS & CONNECTED DEVICES
+             ========================================================================== -->
+        <section class="page-view" id="view-network">
+          <div class="page-header">
+            <div class="page-title-group">
+              <h1>Campus Network Status</h1>
+              <div class="page-subtitle">Monitor local Wi-Fi SSID, server IP, port, connected peers, and test edge states.</div>
+            </div>
+          </div>
+
+          <div class="network-status-grid">
+            <!-- Left: Network Information Card -->
+            <div class="network-card">
+              <div class="network-card-header">
+                <div class="network-card-title">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                  Local Wi-Fi Connection
+                </div>
+                <span class="brand-badge" id="net-status-pill">Active • Internet Not Required</span>
+              </div>
+
+              <div class="network-info-rows">
+                <div class="network-info-row">
+                  <span class="info-label">Network SSID / Hotspot</span>
+                  <span class="info-value" id="net-ssid-display">Campus_Hostel_5G</span>
+                </div>
+                <div class="network-info-row">
+                  <span class="info-label">Host Server IP</span>
+                  <span class="info-value" id="net-ip-display">192.168.1.10</span>
+                </div>
+                <div class="network-info-row">
+                  <span class="info-label">Server Port</span>
+                  <span class="info-value" id="net-port-display">8000</span>
+                </div>
+                <div class="network-info-row">
+                  <span class="info-label">Transfer Bandwidth</span>
+                  <span class="info-value" id="net-speed-display">120 Mbps (Local Wi-Fi)</span>
+                </div>
+                <div class="network-info-row">
+                  <span class="info-label">Internet Status</span>
+                  <span class="info-value" style="color: var(--accent-emerald);">Offline Mode (Zero Data Consumption)</span>
+                </div>
+              </div>
+
+              <!-- Reconnection Action Button -->
+              <div style="margin-top: 20px; display: flex; gap: 12px;">
+                <button type="button" class="primary-btn" id="net-retry-btn" style="flex: 1;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                  Retry Connection
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: Connected Devices List -->
+            <div class="network-card">
+              <div class="network-card-header">
+                <div class="network-card-title">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                  Connected Peers
+                </div>
+                <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);" id="net-devices-count">5 Devices Online</span>
+              </div>
+
+              <div class="devices-list" id="connected-devices-list">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Simulation / Edge State Testing Panel -->
+          <div class="sim-controls-card">
+            <div class="sim-controls-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Edge-Case Testing & Connection Simulation
+            </div>
+            <p class="sim-controls-desc">
+              Test how CampusShare behaves when the host Python server is unreachable, Wi-Fi drops, or connection is restored.
+            </p>
+            <div class="sim-buttons-group">
+              <button type="button" class="secondary-btn" id="sim-toggle-server">Toggle Server Offline</button>
+              <button type="button" class="secondary-btn" id="sim-toggle-wifi">Toggle Wi-Fi Disconnected</button>
+              <button type="button" class="primary-btn" id="sim-reset-net">Reset to Online State</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================================================
+             VIEW 4: SETTINGS & ABOUT
+             ========================================================================== -->
+        <section class="page-view" id="view-settings">
+          <div class="page-header">
+            <div class="page-title-group">
+              <h1>Settings & Preferences</h1>
+              <div class="page-subtitle">Configure your display name, network host IP, theme, and storage preferences.</div>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <!-- Profile & Network Config -->
+            <div class="settings-card">
+              <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary);">Device & Host Configuration</h3>
+              
+              <div class="form-group">
+                <label class="form-label" for="settings-display-name">Your Display Name</label>
+                <input type="text" class="form-input" id="settings-display-name" placeholder="e.g. Rahul Verma (Hostel 2)">
+                <span class="form-hint">This name will appear next to files you upload over Wi-Fi.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="settings-server-ip">Server Local IP Address</label>
+                <input type="text" class="form-input" id="settings-server-ip" placeholder="192.168.1.10">
+                <span class="form-hint">The local IPv4 address of the computer running the Python backend.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="settings-server-port">Server Port</label>
+                <input type="text" class="form-input" id="settings-server-port" placeholder="8000">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="settings-wifi-ssid">Campus Wi-Fi SSID / Hotspot Name</label>
+                <input type="text" class="form-input" id="settings-wifi-ssid" placeholder="Campus_Hostel_5G">
+              </div>
+
+              <button type="button" class="primary-btn" id="save-settings-btn" style="align-self: flex-start;">
+                Save Configuration
+              </button>
+            </div>
+
+            <!-- Theme & Storage Preferences -->
+            <div class="settings-card">
+              <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary);">Interface & Storage</h3>
+
+              <div class="form-group">
+                <label class="form-label">Theme Mode</label>
+                <div class="theme-options">
+                  <div class="theme-pill" data-theme-val="light">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    Light
+                  </div>
+                  <div class="theme-pill active" data-theme-val="dark">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    Dark
+                  </div>
+                </div>
+              </div>
+
+              <div class="toggle-switch-row">
+                <div class="toggle-label-group">
+                  <div class="toggle-title">Auto-Preview Media</div>
+                  <div class="toggle-desc">Automatically render inline previews for images and videos</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="setting-auto-preview" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="toggle-switch-row">
+                <div class="toggle-label-group">
+                  <div class="toggle-title">FastAPI Backend Sync</div>
+                  <div class="toggle-desc">Auto-detect Python server at http://localhost:8000</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="setting-backend-sync" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div style="margin-top: 10px; padding-top: 16px; border-top: 1px solid var(--border-subtle);">
+                <div style="font-size: 0.88rem; font-weight: 600; margin-bottom: 6px;">Reset Demo Storage</div>
+                <div style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px;">
+                  Clear all local uploads from IndexedDB and reset the catalog back to default campus files.
+                </div>
+                <button type="button" class="danger-btn" id="clear-storage-btn">
+                  Clear Uploads & Reset
+                </button>
+              </div>
+            </div>
+
+            <!-- About CampusShare Box -->
+            <div class="settings-card" style="grid-column: 1 / -1;">
+              <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary);">About CampusShare</h3>
+              <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6;">
+                <strong>CampusShare</strong> is a zero-dependency, Internet-independent local file-sharing platform designed for college campuses, hostels, and hackathons. It operates entirely over a local Wi-Fi router or laptop mobile hotspot without consuming any external mobile data or internet bandwidth.
+              </p>
+              <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px;">
+                <span class="format-pill">100% Offline</span>
+                <span class="format-pill">Zero CDN / Pure Vanilla</span>
+                <span class="format-pill">FastAPI Compatible</span>
+                <span class="format-pill">Responsive Mobile & Desktop</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- ==========================================================================
+           Mobile Bottom Navigation
+           ========================================================================== -->
+      <nav class="mobile-bottom-nav">
+        <div class="mobile-nav-items">
+          <div class="mobile-nav-btn active" data-view="dashboard">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            <span>Home</span>
+          </div>
+
+          <div class="mobile-nav-btn" data-view="all-files" data-category="all">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+            <span>Files</span>
+          </div>
+
+          <!-- Central Mobile Upload Floating Action Button -->
+          <div class="mobile-nav-btn upload-action" id="mobile-upload-btn" title="Upload File">
+            <div class="mobile-upload-circle">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </div>
+            <span>Upload</span>
+          </div>
+
+          <div class="mobile-nav-btn" data-view="network">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+            <span>Network</span>
+          </div>
+
+          <div class="mobile-nav-btn" data-view="settings">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Settings</span>
+          </div>
+        </div>
+      </nav>
+
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 1: MEDIA PREVIEW (Image / Video / Audio / PDF)
+       ========================================================================== -->
+  <div class="modal-overlay" id="preview-modal">
+    <div class="modal-card large">
+      <div class="modal-header">
+        <div class="modal-title" id="preview-modal-title">File Preview</div>
+        <button type="button" class="modal-close-btn" id="preview-modal-close" aria-label="Close Preview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="modal-body" id="preview-modal-body">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <div class="modal-footer" style="justify-content: space-between;">
+        <div style="font-size: 0.78rem; color: var(--text-muted); display: flex; gap: 12px; align-items: center;">
+          <span id="preview-file-size">0 KB</span>
+          <span>•</span>
+          <span id="preview-file-uploader">Uploaded by Campus</span>
+          <span>•</span>
+          <span id="preview-file-date">Just now</span>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <button type="button" class="secondary-btn" id="preview-share-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            Share
+          </button>
+          <button type="button" class="primary-btn" id="preview-download-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 2: LOCAL SHARING & OFFLINE QR CODE
+       ========================================================================== -->
+  <div class="modal-overlay" id="share-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title" id="share-modal-title">Share via Campus Wi-Fi</div>
+        <button type="button" class="modal-close-btn" id="share-modal-close" aria-label="Close Share Modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div style="font-size: 0.9rem; font-weight: 600; color: var(--text-primary);" id="share-file-name-display">
+          Campus File
+        </div>
+
+        <div class="campus-wifi-notice">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <div>
+            <strong>Anyone connected to this Wi-Fi can open this link.</strong><br>
+            No internet connection or app installation is required.
+          </div>
+        </div>
+
+        <!-- Pure Offline Canvas QR Code -->
+        <div class="share-qr-wrapper">
+          <canvas id="share-qr-canvas" width="200" height="200"></canvas>
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 10px;">
+            Scan with any phone camera connected to this Wi-Fi
+          </div>
+        </div>
+
+        <!-- Local URL & Copy Action -->
+        <div class="share-url-box">
+          <input type="text" class="share-url-input" id="share-url-input" readonly value="http://192.168.1.10:8000/api/files/download">
+          <button type="button" class="primary-btn" id="copy-share-url-btn" style="height: 32px; padding: 0 12px; font-size: 0.8rem;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="secondary-btn" id="native-share-btn" style="display: none;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          System Share
+        </button>
+        <button type="button" class="primary-btn" onclick="CampusPreview.closeShareModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       FLOATING UPLOAD QUEUE DRAWER
+       ========================================================================== -->
+  <div class="upload-drawer" id="upload-drawer">
+    <div class="upload-drawer-header">
+      <div class="upload-drawer-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        File Uploads
+      </div>
+      <button type="button" class="modal-close-btn" id="upload-drawer-close" aria-label="Close Uploads Drawer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="upload-drawer-list" id="upload-drawer-list">
+      <!-- Upload items injected by upload.js -->
+    </div>
+  </div>
+
+  <!-- Toast Alerts Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ==========================================================================
+       Pure Vanilla JavaScript Modules (Zero External Dependencies)
+       ========================================================================== -->
+  <script src="js/qrcode.js"></script>
+  <script src="js/files.js"></script>
+  <script src="js/network.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/preview.js"></script>
+  <script src="js/upload.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
